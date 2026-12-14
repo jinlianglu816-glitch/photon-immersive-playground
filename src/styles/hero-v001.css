@@ -1,0 +1,45 @@
+/* Hallmark · hero: cinematic ocean encounter · posture: Restrained · material: deep water and directional light · signature: a real spatial subject opens into the product video · copy: verbatim */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 · the whale shark supplies scale and memory; colour and light supply depth without added symbols */
+:root {
+  --hero-v001-ocean: oklch(19% 0.04 225);
+  --hero-v001-abyss: oklch(11% 0.028 232);
+  --hero-v001-ink: oklch(96% 0.008 190);
+  --hero-v001-muted: oklch(86% 0.018 210);
+  --hero-v001-shade: oklch(10% 0.03 230 / 52%);
+  --hero-v001-clear: oklch(12% 0.03 230 / 0%);
+  --hero-v001-theater-mid: oklch(9% 0.02 230 / 72%);
+  --hero-v001-theater-end: oklch(7% 0.014 235);
+}
+
+.immersive-intro.intro-version-001 { background: var(--hero-v001-ocean); }
+.intro-version-001 .intro-far { inset: -3%; }
+.intro-version-001 .intro-landscape {
+  object-position: 66% 52%;
+  filter: brightness(1.08) saturate(.98) contrast(1.055);
+  animation: none;
+}
+.intro-version-001 .intro-atmosphere {
+  background: linear-gradient(180deg, var(--hero-v001-shade) 0%, var(--hero-v001-clear) 44%, var(--hero-v001-abyss) 118%);
+}
+.intro-version-001 .intro-vignette {
+  background: radial-gradient(ellipse at 44% 38%, var(--hero-v001-clear) 40%, var(--hero-v001-shade) 118%);
+}
+.intro-version-001 .intro-copy { top: -16px; }
+.intro-version-001 .intro-copy h1 { color: var(--hero-v001-ink); text-wrap: balance; }
+.intro-version-001 .intro-copy > p { color: var(--hero-v001-muted); text-wrap: pretty; }
+.intro-version-001 .intro-scroll-cue { color: var(--hero-v001-muted); }
+.intro-version-001 .intro-scroll-cue span { letter-spacing: 0; }
+.intro-version-001 .intro-scroll-cue:hover { color: var(--hero-v001-ink); }
+.immersive-split-page:has(.intro-version-001) .spatial-theater { background: var(--hero-v001-abyss); }
+.immersive-split-page:has(.intro-version-001) .spatial-theater-shade {
+  background: linear-gradient(180deg, var(--hero-v001-abyss) 0%, var(--hero-v001-theater-mid) 40%, var(--hero-v001-theater-end) 100%);
+}
+
+@media (max-width: 639px) {
+  .intro-version-001 .intro-landscape { object-position: 76% 52%; }
+  .intro-version-001 .intro-copy { top: -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-version-001 .intro-landscape { animation: none; }
+}

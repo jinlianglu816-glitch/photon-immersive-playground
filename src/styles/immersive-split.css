@@ -1,0 +1,143 @@
+/* 1-1: one quiet, complete introduction. 1-2: one full video experience. */
+.immersive-split-page .immersive-nav {
+  border-color: rgb(240 242 247 / 14%);
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: blur(20px) saturate(115%);
+  -webkit-backdrop-filter: blur(20px) saturate(115%);
+  transition: border-color 180ms ease-out;
+}
+.immersive-split-page .immersive-brand,
+.immersive-split-page .immersive-try-creator,
+.immersive-split-page .immersive-download {
+  transition: color 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
+}
+.immersive-split-page .immersive-try-creator {
+  border: 1px solid rgb(240 242 247 / 20%);
+  background: transparent;
+  color: #f3f5fb;
+}
+.immersive-split-page .immersive-try-creator:hover {
+  border-color: rgb(240 242 247 / 38%);
+  background: rgb(240 242 247 / 8%);
+}
+.immersive-split-page .immersive-download {
+  background: #f2f4f8;
+  color: #10131c;
+}
+.immersive-split-page .immersive-download:hover {
+  background: #dfe3eb;
+}
+.immersive-split-page .immersive-nav-on-light {
+  border-color: rgb(29 30 34 / 16%);
+}
+.immersive-split-page .immersive-nav-on-light .immersive-brand,
+.immersive-split-page .immersive-nav-on-light .immersive-try-creator {
+  color: #1d1e22;
+}
+.immersive-split-page .immersive-nav-on-light .immersive-try-creator {
+  border-color: rgb(29 30 34 / 22%);
+}
+.immersive-split-page .immersive-nav-on-light .immersive-try-creator:hover {
+  border-color: rgb(29 30 34 / 40%);
+  background: rgb(29 30 34 / 6%);
+}
+.immersive-split-page .immersive-nav-on-light .immersive-download {
+  background: #1d1e22;
+  color: #f2f0eb;
+}
+.immersive-split-page .immersive-nav-on-light .immersive-download:hover {
+  background: #34353a;
+}
+.immersive-brand,
+.immersive-try-full,
+.immersive-download-full {
+  display: none;
+}
+.immersive-split-page :is(a, button):focus-visible { outline: 2px solid #f0f2f7; outline-offset: 5px; }
+.immersive-split-page .immersive-nav-on-light :is(a, button):focus-visible { outline-color: #1d1e22; }
+@media (min-width: 640px) {
+  .immersive-brand,
+  .immersive-try-full { display: inline; }
+  .immersive-try-short { display: none; }
+}
+@media (min-width: 1100px) {
+  .immersive-download-full { display: inline; }
+  .immersive-download-short { display: none; }
+}
+.immersive-intro, .spatial-theater { position: relative; isolation: isolate; height: 100svh; overflow: hidden; background: #04090d; }
+.intro-environment, .intro-far { position: absolute; inset: 0; }
+.intro-environment { z-index: -1; }
+.intro-far { inset: -3%; }
+.intro-landscape { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; filter: brightness(.94) saturate(.78) contrast(1.04); animation: intro-breath 36s ease-in-out infinite alternate; }
+.intro-atmosphere { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(4 9 13 / 48%) 0%, rgb(4 9 13 / 22%) 30%, transparent 58%, rgb(4 9 13 / 10%) 82%, #04090d 120%); }
+.intro-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 48% 42%, rgb(4 9 13 / 26%) 0%, rgb(4 9 13 / 6%) 38%, rgb(4 9 13 / 12%) 80%, #04090d 150%), linear-gradient(180deg, transparent 86%, #04090d 112%); }
+.intro-content { display: flex; align-items: center; justify-content: center; height: 100%; padding: 106px 32px 124px; text-align: center; }
+.intro-copy { position: relative; top: -56px; width: 100%; max-width: 1160px; }
+.intro-copy h1 { margin: 0; font-family: 'Jost Variable', sans-serif; font-size: clamp(72px, 6vw, 92px); font-weight: 450; line-height: 1.04; letter-spacing: -.025em; color: #f0f2f7; }
+.intro-title-opening { display: block; }
+.intro-title-opening > span { white-space: nowrap; }
+.intro-copy h1 > .intro-title-subject { display: inline-block; margin-top: 5px; }
+.intro-copy > p { max-width: 620px; margin: 25px auto 0; font-size: 17px; line-height: 1.6; color: #929db1; }
+.intro-scroll-cue { position: absolute; bottom: 84px; left: 50%; display: flex; flex-direction: column; align-items: center; gap: 11px; transform: translateX(-50%); min-height: 44px; padding: 4px 12px; color: #929db1; text-decoration: none; }
+.intro-scroll-cue span { font-size: 14px; letter-spacing: .12em; }
+.intro-scroll-cue svg { animation: intro-scroll-cue 4s ease-in-out infinite; }
+.intro-scroll-cue:hover { color: #f0f2f7; }
+
+.spatial-theater-environment { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
+.spatial-theater-environment > img { width: 100%; height: 100%; object-fit: cover; opacity: .16; }
+.spatial-theater-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #03050b 0%, rgb(3 5 11 / 42%) 40%, rgb(3 5 11 / 40%) 65%, #03050b 100%); }
+.spatial-theater-content { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 96px 16px 48px; perspective: 1400px; }
+.spatial-stage { position: relative; flex-shrink: 0; width: min(96vw, calc((100svh - 144px) * 1.777778), 1360px); aspect-ratio: 16 / 9; transform-origin: center; background: #03050b; }
+.spatial-stage-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.94); }
+.spatial-stage-edge { position: absolute; inset: -1px; pointer-events: none; background: linear-gradient(90deg, #03050b 0%, transparent 5%, transparent 95%, #03050b 100%), linear-gradient(180deg, #03050b 0%, transparent 7%, transparent 91%, #03050b 100%); }
+
+.immersive-split-page ~ [aria-label='Preview version'] { left: auto; right: 24px; bottom: 24px; transform: none; background: #0b101b; box-shadow: none; backdrop-filter: none; }
+.immersive-split-page ~ [aria-label='Preview version'] button { min-height: 36px; padding-inline: 13px; font-size: 14px; }
+.immersive-split-page ~ [aria-label='Preview version'] button[aria-pressed='true'] { background: #222b3a; color: #f0f2f7; }
+
+@keyframes intro-breath { from { transform: scale(1); } to { transform: scale(1.025); } }
+@keyframes intro-scroll-cue { 0%, 100% { transform: translateY(0); opacity: .6; } 50% { transform: translateY(3px); opacity: 1; } }
+
+@media (max-width: 1023px) {
+  .intro-copy h1 { font-size: clamp(44px, 6.5vw, 64px); }
+  .intro-content { padding-inline: 26px; }
+}
+@media (max-width: 639px) {
+  .intro-content { padding: 98px 24px 126px; }
+  .intro-copy h1 { font-size: clamp(44px, 11.8vw, 52px); line-height: 1.04; }
+  .intro-title-opening > span { display: block; }
+  .intro-copy h1 > .intro-title-subject { margin-top: 8px; }
+  .intro-copy > p { max-width: 350px; margin-top: 22px; font-size: 16px; line-height: 1.55; }
+  .intro-scroll-cue { bottom: 92px; }
+  .intro-landscape { object-position: 45% 50%; }
+  .spatial-theater-content { padding: 92px 0 92px; }
+  .spatial-stage { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .spatial-stage-media { object-position: 50% 50%; }
+  .spatial-stage-edge { background: linear-gradient(90deg, #03050b 0%, transparent 4%, transparent 96%, #03050b 100%), linear-gradient(180deg, #03050b 0%, transparent 12%, transparent 86%, #03050b 100%); }
+  .immersive-split-page ~ [aria-label='Preview version'] { right: 16px; bottom: 22px; }
+  .immersive-split-page ~ [aria-label='Preview version'] button { padding-inline: 10px; }
+}
+@media (max-height: 650px) and (min-width: 640px) {
+  .intro-content { padding-top: 90px; padding-bottom: 100px; }
+  .intro-copy > p { margin-top: 18px; }
+  .intro-scroll-cue { bottom: 58px; }
+}
+@media (orientation: landscape) and (max-height: 450px) {
+  .intro-content { padding: 76px 24px 64px; }
+  .intro-copy h1 { font-size: 44px; line-height: 1; }
+  .intro-title-opening > span { display: inline; }
+  .intro-copy h1 > .intro-title-subject { margin-top: 2px; }
+  .intro-copy > p { max-width: 100%; margin-top: 12px; font-size: 16px; line-height: 1.5; }
+  .intro-scroll-cue { left: 24px; bottom: 18px; flex-direction: row; transform: none; gap: 8px; }
+  .intro-scroll-cue span { font-size: 14px; letter-spacing: 0; }
+  .intro-scroll-cue svg { width: 14px; }
+  .spatial-theater-content { padding-top: 76px; padding-bottom: 64px; }
+  .spatial-stage { width: min(96vw, calc((100svh - 100px) * 1.777778)); height: auto; aspect-ratio: 16 / 9; }
+  .immersive-split-page ~ [aria-label='Preview version'] { bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-landscape, .intro-scroll-cue svg { animation: none; }
+  .intro-far, .intro-copy, .spatial-stage, .spatial-theater-environment > img { transform: none !important; }
+  .intro-copy, .intro-scroll-cue, .spatial-stage { opacity: 1 !important; }
+}

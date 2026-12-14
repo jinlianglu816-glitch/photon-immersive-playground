@@ -1,0 +1,56 @@
+/* Hallmark · hero: centred spatial aperture · posture: Restrained · material: optical geometry · nav: preserved glass mast · footer: unchanged · signature: a curved field opening into the video · copy: verbatim */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, an abstract field could fit other immersive products; the aperture expands into the actual product video */
+/* Hallmark · waive 47c · the drawing is geometry, not a picture of a physical object · the spatial aperture is the page's abstract material */
+:root {
+  --hero-v003-bg: oklch(12% 0.012 245);
+  --hero-v003-bg-deep: oklch(9% 0.01 245);
+  --hero-v003-ink: oklch(95% 0.008 220);
+  --hero-v003-muted: oklch(75% 0.015 230);
+  --hero-v003-line: oklch(85% 0.025 220 / 14%);
+  --hero-v003-line-strong: oklch(90% 0.025 210 / 34%);
+  --hero-v003-line-faint: oklch(80% 0.02 230 / 7%);
+  --hero-v003-surface: oklch(40% 0.025 230 / 5%);
+  --hero-v003-shade: oklch(12% 0.012 245 / 72%);
+  --hero-v003-clear: oklch(12% 0.012 245 / 0%);
+  --hero-v003-font: 'Jost Variable', sans-serif;
+  --hero-v003-measure: 1200px;
+  --hero-v003-aperture: 1080px;
+}
+
+html,
+body { overflow-x: clip; }
+
+.immersive-intro.intro-version-003 { background: var(--hero-v003-bg); }
+.intro-version-003 .intro-far.intro-spatial-field { inset: 0; overflow: hidden; }
+.intro-version-003 .intro-atmosphere { background: linear-gradient(180deg, var(--hero-v003-shade) 0%, var(--hero-v003-clear) 34%, var(--hero-v003-clear) 72%, var(--hero-v003-bg-deep) 100%); }
+.intro-version-003 .intro-vignette { background: radial-gradient(ellipse at 50% 44%, var(--hero-v003-clear) 32%, var(--hero-v003-shade) 118%); }
+.intro-version-003 .intro-copy { top: 0; max-width: var(--hero-v003-measure); }
+.intro-version-003 .intro-copy h1 { min-width: 0; overflow-wrap: break-word; color: var(--hero-v003-ink); font-family: var(--hero-v003-font); text-wrap: balance; }
+.intro-version-003 .intro-copy > p { color: var(--hero-v003-muted); text-wrap: pretty; }
+.intro-version-003 .intro-scroll-cue { color: var(--hero-v003-muted); }
+.intro-version-003 .intro-scroll-cue span { letter-spacing: 0; }
+.intro-version-003 .intro-scroll-cue:hover { color: var(--hero-v003-ink); }
+.intro-version-001 .intro-copy { top: 0; }
+
+.field-aperture { position: absolute; inset: 0; }
+.field-aperture svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.field-depth { fill: url('#photon-field-depth'); }
+.field-far-rim,
+.field-near-rim,
+.field-face,
+.field-contour { fill: none; }
+.field-far-rim { stroke: var(--hero-v003-line); stroke-width: 1; }
+.field-face { stroke: url('#photon-field-face'); stroke-width: 128; }
+.field-near-rim { stroke: url('#photon-field-rim'); stroke-width: 1.6; }
+.field-contour { stroke: url('#photon-field-rim'); stroke-width: 1; }
+.field-contour-one { opacity: .22; }
+.field-contour-two { opacity: .12; }
+
+@media (max-width: 639px) {
+  .field-aperture svg { transform: scale(.78); }
+  .field-face { stroke-width: 148; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-version-003 .field-aperture { transform: none; }
+}

@@ -1,0 +1,123 @@
+/* One chapter header: title and navigation share a baseline on wide screens. */
+.studio-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.immersive-creator-bridge .studio-tabs {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+}
+
+.immersive-creator-bridge .creator-stage-tab {
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  line-height: 1.3;
+  transition: color 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.immersive-creator-bridge .creator-stage-tab::after {
+  display: none;
+}
+
+.immersive-creator-bridge .creator-stage-tab:hover {
+  border-color: rgb(29 30 34 / 40%);
+  background: rgb(29 30 34 / 6%);
+}
+
+.immersive-creator-bridge .creator-stage-tab[aria-selected='true'] {
+  border-color: rgb(29 30 34 / 22%);
+  background: transparent;
+  color: var(--studio-ink);
+}
+
+.immersive-creator-bridge .creator-stage-tab:active {
+  background: rgb(29 30 34 / 10%);
+}
+
+/* Creator actions mirror the quiet outlined action in the floating navigation. */
+.immersive-creator-bridge .photon-outline-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  padding: 0.625rem 1rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgb(29 30 34 / 22%);
+  border-radius: 0.75rem;
+  background: transparent;
+  box-shadow: none;
+  color: #1d1e22;
+  cursor: pointer;
+  font-family: 'Jost Variable', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: color 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.immersive-creator-bridge .photon-outline-button:hover {
+  border-color: rgb(29 30 34 / 40%);
+  background: rgb(29 30 34 / 6%);
+  opacity: 1;
+}
+
+.immersive-creator-bridge .photon-outline-button:active {
+  background: rgb(29 30 34 / 10%);
+}
+
+.immersive-creator-bridge .photon-outline-button:focus-visible {
+  outline: 2px solid #1d1e22;
+  outline-offset: 5px;
+}
+
+.immersive-creator-bridge .studio-creator-cta {
+  margin-top: 1.75rem;
+}
+
+.immersive-creator-bridge .earn-learn-more {
+  margin-top: 2rem;
+}
+
+.immersive-creator-bridge .earn-learn-more > svg {
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+@media (min-width: 1024px) {
+  .studio-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 3rem;
+  }
+
+  .immersive-creator-bridge .studio-tabs {
+    padding-bottom: 0.125rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .immersive-creator-bridge .studio-tabs {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .immersive-creator-bridge .creator-stage-tab {
+    padding-inline: 0.625rem;
+  }
+}
